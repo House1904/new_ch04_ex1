@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Murach's Java Servlets and JSP</title>
+	<link rel="stylesheet" href="styles/survey.css">
+</head>
+<body>
+	<form action="survey" method="post">
+<!-- 	Đường dẫn URL (Servlet hoặc JSP) sẽ xử lý dữ liệu khi form được submit.  -->
+<!-- 	Ở đây form gửi dữ liệu đến Servlet có mapping /survey. -->
+	<img src="images/murachlogo.jpg" alt="Murach Logo Form">
+	<h1>Survey Form</h1>
+	<p>If you have a moment, we'd appreciate it if you would fill out this survey.</p>
+	
+	<h2>Your Information:</h2>
+		<label>First Name:</label>
+		<input type="text" name="firstname" required><br/> 
+		<!-- 	Tên biến được gửi lên server (Servlet sẽ lấy request.getParameter("firstname")) -->
+		<label>Last Name:</label>
+		<input type="text" name="lastname" required><br/>
+		<label>Email:</label>
+		<input type="text" name="email" required><br/>
+		<label>Date of birth:</label>
+		<input type="date" name="dob" required>
+		
+		<h2>How did you hear about us?</h2>
+		<input type="radio" name="heardForm" value="Search engine" checked>Search engine
+		<input type="radio" name="heardForm" value="Word of mouth">Word of mouth
+		<input type="radio" name="heardForm" value="Social media"> Social media
+		<input type="radio" name="heardForm" value="Other">Other
+		<!-- 	Các radio có cùng name thì chỉ được chọn một (tạo nhóm). -->
+	
+	<h2>Would you like to receive announcements about new CDs and special offers?</h2>
+		<input type="checkbox" name="wantsUpdates" value="wantsUpdates" checked>YES, I'd like that.<br/>
+		<input type="checkbox" name="emailOK" value="emailOK">YES, please send me email announcements.
+	
+	<h2>Additional Comments:</h2>
+		<textarea name="comments" rows="3" cols="55" placeholder="Your feedback is here..."></textarea><br/>
+		
+		<p>Please contact me by:
+		<select name="contactVia">
+			<option value="Both" selected>Email or postal mail</option>
+			<option value="Email">Email only</option>
+			<option value="Postal Email">Postal email only</option>
+		</select>
+		</p>
+	
+	<input type="submit" value="Submit">
+<!-- 	type="submit" → Nút gửi form. Khi click, form gửi dữ liệu đến action="survey". -->
+
+	</form>
+</body>
+</html>
